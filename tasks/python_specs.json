@@ -1,0 +1,89 @@
+{
+  "tasks": [
+    {
+      "id": "get_all_brands",
+      "python_function": "get_all_brands(products)",
+      "description": "Return a deduplicated list of non-empty, non-null brand names from a list of product dicts. Normalize brands case-insensitively and return them in capitalized form.",
+      "input_type": "list[dict] with at least a 'brand' key",
+      "output_type": "list[str]",
+      "constraints": [
+        "Ignore products where 'brand' is null or empty string (after trimming).",
+        "Treat brands case-insensitively; 'brandname', 'BrandName', 'BRANDNAME' are considered the same brand.",
+        "Normalize each brand to capitalized form (e.g., 'Brandname').",
+        "Do not use external libraries."
+      ],
+      "edge_cases": [
+        "All brands are null or empty -> return [].",
+        "Input list is empty -> return [].",
+        "Same brand appears multiple times with different casing -> only one entry in the output."
+      ],
+      "examples": [
+        {
+          "products": [
+            { "brand": "Brandname1" },
+            { "brand": "brandname2" },
+            { "brand": "BRANDNAME3" }
+          ],
+          "expected": ["Brandname1", "Brandname2", "Brandname3"]
+        },
+        {
+          "products": [
+            { "brand": null },
+            { "brand": "" }
+          ],
+          "expected": []
+        },
+        {
+          "products": [
+            { "brand": "Brandname" },
+            { "brand": "BrAnDNAme" },
+            { "brand": "Brandname" },
+            { "brand": null },
+            { "brand": "" }
+          ],
+          "expected": ["Brandname"]
+        }
+      ]
+    },
+    {
+      "id": "get_average_price",
+      "python_function": "get_average_price(products)",
+      "description": "Compute the arithmetic mean of valid product prices. Ignore products with missing or invalid prices.",
+      "input_type": "list[dict] with optional 'price' key",
+      "output_type": "float or null",
+      "constraints": [
+        "Ignore products where 'price' is null.",
+        "Ignore products where 'price' is not a number.",
+        "If there are no valid prices, return null.",
+        "Use simple arithmetic mean (sum / count)."
+      ],
+      "edge_cases": [
+        "Input list is empty -> return null.",
+        "All prices are null or invalid -> return null."
+      ],
+      "examples": [
+        {
+          "products": [
+            { "price": 100.0 },
+            { "price": 200.0 },
+            { "price": 300.0 }
+          ],
+          "expected": 200.0
+        },
+        {
+          "products": [
+            { "price": null },
+            { "price": 100.0 },
+            { "price": null },
+            { "price": 300.0 }
+          ],
+          "expected": 200.0
+        },
+        {
+          "products": [],
+          "expected": null
+        }
+      ]
+    }
+  ]
+}

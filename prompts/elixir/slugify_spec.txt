@@ -1,0 +1,61 @@
+Module: MyApp.Slug
+Function: slugify/2
+
+Purpose
+    - Converts any given string into a URL-friendly slug by transliterating Unicode characters into their alphanumeric equivalents.
+    - Removes or replaces punctuation and whitespace, with customizable options for separator, casing, truncation, and ignored characters.
+    - Ensures SEO-friendly and standardized slugs for diverse and potentially non-ASCII inputs.
+
+Inputs
+    - Arguments:
+        - string :: String.t() - input text to transform.
+        - opts :: keyword() (optional) - configuration options:
+            - :separator (binary or UTF-8 integer): character(s) used to replace spaces between words. Default: "-".
+            - :lowercase (boolean): whether to convert the result to lowercase. Default: true.
+            - :truncate (positive integer): maximum length of the slug, truncating without breaking words.
+            - :ignore (string or list of strings): characters to preserve in the slug and skip during cleanup.
+
+Output
+    - Type: String.t() | nil
+    - Returns:
+        - A slugified string containing only alphanumerics and the configured separator.
+        - Returns nil if no valid slug can be generated (e.g., input contains only invalid characters).
+
+Constraints
+    - Slug must include only alphanumeric characters and the configured separator.
+    - Characters listed in :ignore remain unchanged in the output.
+    - Punctuation is removed unless explicitly preserved via :ignore.
+    - Input must be valid UTF-8.
+
+Known Edge Cases
+    - Empty input or punctuation-only input => returns nil.
+    - Leading/trailing and repeated whitespace => cleaned up.
+        - Example: " foo bar " => "foo-bar".
+    - Mixed-language input => transliterated where possible (e.g., "\u4f60\u597d" => "ni-hao" unless ignored).
+    - Very small :truncate values (e.g., 1 or 2) may eliminate all words if none fit.
+
+Example Calls & Expected Outputs
+Slug.slugify("Hello, World!")
+# => "hello-world"
+
+Slug.slugify("Madam, I'm Adam", separator: "")
+# => "madamimadam"
+
+Slug.slugify("StUdLy CaPs", lowercase: false)
+# => "StUdLy-CaPs"
+
+Slug.slugify("Call me maybe", truncate: 10)
+# => "call-me"
+
+Slug.slugify("\u4f60\u597d\uff0c\u4e16\u754c", ignore: ["\u4f60", "\u597d"])
+# => "\u4f60\u597d-shi-jie"
+
+Notes
+    - Uses a static lookup map (slugify_data.etf) stored in the app's private directory (priv/slugify_data.etf) for character replacements during Unicode transliteration.
+    - Applies NFC normalization and uses String.graphemes/1 for accurate handling of international input.
+    - Internal helpers handle:
+        - Separator parsing
+        - Truncation logic
+        - Punctuation removal
+        - Transliteration accuracy
+    - Custom transliterate/3 respects both ignored characters and predefined replacements.

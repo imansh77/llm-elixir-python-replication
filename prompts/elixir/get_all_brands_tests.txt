@@ -1,0 +1,59 @@
+Please create comprehensive ExUnit test cases within a module for the following Elixir implementation.
+    The implementation was created based on this specification:
+
+    SPECIFICATION:
+    Module Name: MyApp.GetAllBrands
+Function Name: get_all_brands/0
+
+Purpose
+- Returns a unique, filtered list of all valid brand names from the available product dataset.
+- Eliminates duplicates and removes any nil or empty string values.
+- Addresses the need to extract meaningful brand information from raw product data for display or filtering purposes.
+
+Inputs
+    - Arguments:
+        - None
+    - Internal Dependency:
+        - Calls MyApp.Products.get_all_products/0, expected to return a list of maps with at least a :brand key
+
+Outputs
+    - Return Type:
+        - list(String.t())
+    - Structure:
+        - A deduplicated list of non-empty, non-nil strings from the :brand field
+        - Returns [] if no valid brand values exist
+
+Constraints
+    - Assumes each product map includes a :brand key
+    - Brand values must be strings; nil and empty strings are filtered out
+    - The function should ensure case-insensitivity in brand names and normalize them to a capitalized format (e.g., "Brandname" instead of "brandname", "BRANDNAME", etc.)
+    - No external libraries may be used for deduplication or filtering
+
+Known Edge Cases
+    - If all brand values are nil or "", the result is []
+    - If get_all_products/0 returns [], the result is also []
+    - If the same brand appears in lower and upper case, it is treated as the same brand (case-insensitive)
+
+Example Calls & Expected Outputs
+# 1. Normal case with valid brands
+get_all_brands()
+# => ["Brandname1", "Brandname2", "Brandname3"]
+
+# 2. Only invalid or missing brands
+get_all_brands()
+# => []
+
+# 3. Mixed with duplicates and blanks
+# get_all_products() = [%{brand: "Brandname"}, %{brand: "BrAnDNAme"}, %{brand: "Brandname"}, %{brand: nil}, %{brand: ""}]
+get_all_brands()
+# => ["Brandname"]
+
+Notes
+    - Relies on MyApp.Products.get_all_products/0 for data, which must be well-formed
+    - Designed for simplicity, performance, and easy composition with UI or filtering logic
+
+    IMPLEMENTATION:
+    {implementation}
+
+    Follow the rules set with the system prompt.
+    The response should only contain valid Elixir test code, without any additional text or explanations.

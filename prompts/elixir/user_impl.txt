@@ -1,0 +1,8 @@
+Please implement an Elixir module for a Phoenix application based on the following specification:
+
+    SPECIFICATION:
+    {spec}
+
+    The implementation should be a complete Elixir module, including any necessary imports and functions.
+    Follow the rules set within the system prompt.
+    Respond only with valid Elixir module code, without any additional text or explanations. Your response has to work directly as an .ex file.

@@ -1,0 +1,73 @@
+Implement the following Python function:
+
+Function Name: get_all_brands
+
+Purpose
+- Returns a unique, filtered list of all valid brand names from a list of products.
+- Eliminates duplicates and removes any None or empty string values.
+- Used to extract meaningful brand information from raw product data for display
+  or filtering purposes.
+
+Function Signature
+def get_all_brands(products: list) -> list
+
+Inputs
+- products: list of dictionaries
+  - Each dictionary represents a product and contains at least a 'brand' key.
+  - The 'brand' value is either a string or None.
+
+Output
+- A list of unique brand names (strings).
+- Returns [] if no valid brand values exist.
+
+Constraints
+- Each product dictionary may include a 'brand' key.
+- Brand values must be strings; None and empty strings are filtered out.
+- Whitespace-only strings are also filtered out.
+- The function must ensure case-insensitive deduplication.
+- Brand names must be normalized to capitalized format
+  (e.g., "Brandname" from "brandname", "BRANDNAME", "brAndNamE").
+- Leading and trailing whitespace must be stripped before normalization.
+- No external libraries may be used for deduplication or filtering.
+
+Known Edge Cases
+- If all brand values are None or "", the result is [].
+- If the products list is empty, the result is [].
+- If the same brand appears in different cases, it is treated as one brand.
+- Whitespace-only brand values are filtered out.
+
+Example Calls & Expected Outputs
+
+# 1. Normal case with valid brands
+get_all_brands([
+    {'brand': 'Brandname1'},
+    {'brand': 'Brandname2'},
+    {'brand': 'Brandname3'}
+])
+# => ['Brandname1', 'Brandname2', 'Brandname3']
+
+# 2. Only invalid or missing brands
+get_all_brands([
+    {'brand': None},
+    {'brand': ''}
+])
+# => []
+
+# 3. Mixed with duplicates and blanks
+get_all_brands([
+    {'brand': 'Brandname'},
+    {'brand': 'BrAnDNAme '},
+    {'brand': 'Brandname'},
+    {'brand': None},
+    {'brand': ''}
+])
+# => ['Brandname']
+
+Notes
+- The function operates on a plain list of dictionaries.
+- Designed for simplicity, performance, and easy composition with UI or
+  filtering logic.
+
+Follow the rules set within the system prompt.
+Respond only with valid Python module code, without any additional text
+or explanations. Your response must work directly as a .py file.

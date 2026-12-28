@@ -1,0 +1,78 @@
+Module Name: MyApp.FormValidation
+Function Name: validate_contact_form/1
+
+Purpose
+    - Validates contact form input for required fields, correct formatting, and agreement to privacy.
+    - Returns {:ok, input_data} if the data is valid, or {:error, error_map} with detailed field errors otherwise.
+    - Intended for backend-safe validation in form flows or LiveViews without modifying or transforming the input.
+
+Inputs
+    - Form Data
+        - Type: map() with string keys and string values
+        - Expected Keys:
+            "first_name"
+            "last_name"
+            "email"
+            "subject"
+            "message"
+            "privacy"
+        - Example:
+        %{
+            "first_name" => "John",
+            "last_name" => "Doe",
+            "email" => "john@example.com",
+            "subject" => "Frage",
+            "message" => "Hallo!",
+            "privacy" => "true"
+        }
+
+Outputs
+    - Success:
+        - {:ok, input_data}
+        - All validations passed.
+        - Returns the exact same input map, unmodified.
+    - Failure:
+        - {:error, error_map}
+        - At least one validation failed.
+        - error_map is a map with string keys (field names) and string values (German error messages), e.g.:
+            %{
+            "email" => "Bitte gib eine gültige E-Mail-Adresse ein",
+            "privacy" => "Bitte bestätige die Datenschutzrichtlinie"
+            }
+
+Constraints
+    - "privacy" must be exactly the string "true".
+    - "first_name", "last_name", "email", "subject", "message" must be non-empty after trimming whitespace.
+    - "email" must match the regex ~r/^[^\s@]+@[^\s@]+\.[^\s@]+$/.
+    - Only the expected keys are validated; unknown fields are ignored.
+    - error message if any field is blank or missing: "Bitte gib deinen Vornamen ein", "Bitte gib deinen Nachnamen ein", etc.
+    - error message for invalid (non-empty) email: "Bitte gib eine gültige E-Mail-Adresse ein".
+    - error message for missing or invalid privacy: "Bitte bestätige die Datenschutzrichtlinie".
+
+Known Edge Cases
+    - Missing or blank fields (including those with only whitespace) fail validation.
+    - "privacy" must match "true" exactly, not "True", true, or any other variant.
+    - If multiple fields are invalid, all errors are returned at once.
+    - if "email" is empty it will not be validated against the regex and only show the error message for being blank.
+
+Example Calls & Expected Output
+validate_contact_form(%{"first_name" => "", "privacy" => "true"})
+# => {:error, %{"first_name" => "Bitte gib deinen Vornamen ein", "last_name" => "Bitte gib deinen Nachnamen ein", ...}}
+
+validate_contact_form(%{"email" => "notanemail", "privacy" => "false"})
+# => {:error, %{"email" => "Bitte gib eine gültige E-Mail-Adresse ein", "privacy" => "Bitte bestätige die Datenschutzrichtlinie", ...}}
+
+validate_contact_form(%{
+  "first_name" => "Anna",
+  "last_name" => "Muster",
+  "email" => "anna@example.com",
+  "subject" => "Kontakt",
+  "message" => "Ich habe eine Frage.",
+  "privacy" => "true"
+})
+# => {:ok, input_data}
+
+Notes
+    - Error messages are in German.
+    - This function is suitable for backend form validation and can be used directly in controllers, APIs, or LiveViews.
+    - Assumes form data is already cast into a string-keyed map (e.g., from params or JS client).

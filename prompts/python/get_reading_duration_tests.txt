@@ -1,0 +1,52 @@
+Please create comprehensive pytest test cases for the following Python implementation.
+The implementation was created based on this specification:
+
+SPECIFICATION:
+
+Function Name: get_reading_duration
+
+Purpose
+- Estimates how many minutes it takes to read a blog post based on its body text.
+- Designed to enhance UX by providing a quick readability indicator (e.g., "3 min read").
+
+Function Signature
+def get_reading_duration(body: str) -> int
+
+Inputs
+- body: str
+  - The full content of the blog post as a single string.
+
+Output
+- An integer representing the estimated reading time in minutes, rounded up
+  (minimum of 1).
+
+Constraints
+- Assumes an average reading speed of 200 words per minute.
+- Whitespace-separated tokens are considered "words".
+- Always returns at least 1 minute, even for short or empty inputs.
+
+Known Edge Cases
+- An empty string ("") => returns 1
+- Strings with excessive whitespace (e.g. "    ") => returns 1
+- Non-latin characters (e.g. Chinese text) may affect word counting accuracy
+  due to the use of whitespace splitting.
+
+Example Calls & Expected Outputs
+
+# Example 1: Normal paragraph
+get_reading_duration("This is a simple blog post with about fifty words total ...")
+# => 1
+
+# Example 2: Long post
+get_reading_duration("word " * 450)
+# => 3
+
+# Example 3: Empty body
+get_reading_duration("")
+# => 1
+IMPLEMENTATION:
+{implementation}
+
+Follow the rules set within the system prompt.
+The response should only contain valid Python test code,
+without any additional text or explanations.

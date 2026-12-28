@@ -1,0 +1,89 @@
+Please create comprehensive pytest test cases for the following Python implementation.
+The implementation was created based on this specification:
+
+SPECIFICATION:
+Function Name: slugify
+
+Purpose
+- Converts any given string into a URL-friendly slug by transliterating
+  Unicode characters into their alphanumeric equivalents.
+- Removes or replaces punctuation and whitespace, with customizable options
+  for separator, casing, truncation, and ignored characters.
+- Ensures SEO-friendly and standardized slugs for diverse and potentially
+  non-ASCII inputs.
+
+Inputs
+- string
+  - Type: str
+  - The input text to transform.
+- options (optional keyword arguments) - configuration options:
+  - separator (str): character(s) used to replace spaces between words.
+    Default: "-".
+  - lowercase (bool): whether to convert the result to lowercase.
+    Default: True.
+  - truncate (int): maximum length of the slug, truncating without breaking
+    words. Optional.
+  - ignore (str or list of str): characters to preserve in the slug and skip
+    during cleanup. Optional.
+
+Output
+- Type: str or None
+- Returns:
+  - A slugified string containing only alphanumerics and the configured
+    separator.
+  - Returns None if no valid slug can be generated (e.g., input contains
+    only invalid characters).
+
+Constraints
+- Slug must include only alphanumeric characters and the configured separator.
+- Characters listed in `ignore` remain unchanged in the output.
+- Punctuation is removed unless explicitly preserved via `ignore`.
+- Input must be valid UTF-8.
+- A transliteration lookup file named "slugify_data.json" is available in the
+  working directory. Load it and use it for Unicode-to-ASCII character
+  replacement. Its format is a JSON object mapping decimal Unicode codepoints
+  (as string keys) to their transliteration (string values), for example:
+      {
+          "20320": "Ni ",
+          "22909": "Hao ",
+          "233": "e"
+      }
+  where codepoint 20320 is the character "你", 22909 is "好", and 233 is "é".
+
+Known Edge Cases
+- Empty input or punctuation-only input => returns None.
+- Leading/trailing and repeated whitespace => cleaned up.
+    - Example: "  foo   bar  " => "foo-bar".
+- Mixed-language input => transliterated where possible
+  (e.g., "你好" => "ni-hao" unless ignored).
+- Very small `truncate` values (e.g., 1 or 2) may eliminate all words if
+  none fit.
+
+Example Calls & Expected Outputs
+
+slugify("Hello, World!")
+# => "hello-world"
+
+slugify("Madam, I'm Adam", separator="")
+# => "madamimadam"
+
+slugify("StUdLy CaPs", lowercase=False)
+# => "StUdLy-CaPs"
+
+slugify("Call me maybe", truncate=10)
+# => "call-me"
+
+slugify("你好，世界", ignore=["你", "好"])
+# => "你好-shi-jie"
+
+Notes
+- Uses a static lookup map (slugify_data.json) for character replacements
+  during Unicode transliteration.
+- Applies Unicode normalization for accurate handling of international input.
+
+IMPLEMENTATION:
+{implementation}
+
+Follow the rules set within the system prompt.
+The response should only contain valid Python test code,
+without any additional text or explanations.

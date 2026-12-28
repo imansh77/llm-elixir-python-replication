@@ -1,0 +1,145 @@
+# test_get_reading_duration.py
+
+import pytest
+from implementation import get_reading_duration
+
+class TestGetReadingDuration:
+    def test_empty_string_returns_one(self):
+        # Arrange
+        body = ""
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_whitespace_only_returns_one(self):
+        # Arrange
+        body = "     \t   \n   "
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_single_word_returns_one(self):
+        # Arrange
+        body = "Hello"
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_199_words_returns_one(self):
+        # Arrange
+        body = "word " * 199
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_200_words_returns_one(self):
+        # Arrange
+        body = "word " * 200
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_201_words_returns_two(self):
+        # Arrange
+        body = "word " * 201
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 2
+
+    def test_400_words_returns_two(self):
+        # Arrange
+        body = "word " * 400
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 2
+
+    def test_401_words_returns_three(self):
+        # Arrange
+        body = "word " * 401
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 3
+
+    def test_450_words_returns_three(self):
+        # Arrange
+        body = "word " * 450
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 3
+
+    def test_600_words_returns_three(self):
+        # Arrange
+        body = "word " * 600
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 3
+
+    def test_601_words_returns_four(self):
+        # Arrange
+        body = "word " * 601
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 4
+
+    def test_mixed_whitespace_between_words(self):
+        # Arrange
+        body = "word1\tword2\nword3   word4"
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_non_latin_characters(self):
+        # Arrange
+        body = "你好 世界 こんにちは 世界"
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        # There are 4 words separated by whitespace
+        assert result == 1
+
+    def test_long_text_with_varied_spacing(self):
+        # Arrange
+        body = ("word " * 100 + "   \n\t" + "word " * 150 + "   " + "word " * 49)
+        # Total words: 100 + 150 + 49 = 299
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        # 299 / 200 = 1.495 -> ceil = 2
+        assert result == 2
+
+    def test_text_with_leading_and_trailing_whitespace(self):
+        # Arrange
+        body = "   word " * 10 + "   "
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_text_with_multiple_spaces_between_words(self):
+        # Arrange
+        body = "word1    word2     word3"
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        assert result == 1
+
+    def test_large_input(self):
+        # Arrange
+        body = "word " * 10000
+        # Act
+        result = get_reading_duration(body)
+        # Assert
+        # 10000 / 200 = 50
+        assert result == 50

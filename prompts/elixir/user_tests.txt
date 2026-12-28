@@ -1,0 +1,11 @@
+Please create comprehensive ExUnit test cases within a module for the following Elixir implementation.
+    The implementation was created based on this specification:
+
+    SPECIFICATION:
+    {spec}
+
+    IMPLEMENTATION:
+    {implementation}
+
+    Follow the rules set with the system prompt.
+    The response should only contain valid Elixir test code, without any additional text or explanations.

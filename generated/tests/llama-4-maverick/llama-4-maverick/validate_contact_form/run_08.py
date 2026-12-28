@@ -1,0 +1,131 @@
+# test_implementation.py
+import pytest
+from implementation import validate_contact_form
+
+def test_validate_contact_form_valid_input():
+    valid_input = {
+        "first_name": "Anna",
+        "last_name": "Muster",
+        "email": "anna@example.com",
+        "subject": "Kontakt",
+        "message": "Ich habe eine Frage.",
+        "privacy": "true"
+    }
+    result, data = validate_contact_form(valid_input)
+    assert result == "ok"
+    assert data == valid_input
+
+def test_validate_contact_form_missing_fields():
+    input_data = {}
+    result, error_map = validate_contact_form(input_data)
+    assert result == "error"
+    assert set(error_map.keys()) == {"first_name", "last_name", "email", "subject", "message", "privacy"}
+
+def test_validate_contact_form_blank_fields():
+    input_data = {
+        "first_name": " ",
+        "last_name": "",
+        "email": "   ",
+        "subject": "\t",
+        "message": "\n",
+        "privacy": "false"
+    }
+    result, error_map = validate_contact_form(input_data)
+    assert result == "error"
+    assert set(error_map.keys()) == {"first_name", "last_name", "email", "subject", "message", "privacy"}
+
+def test_validate_contact_form_invalid_email():
+    input_data = {
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "notanemail",
+        "subject": "Frage",
+        "message": "Hallo!",
+        "privacy": "true"
+    }
+    result, error_map = validate_contact_form(input_data)
+    assert result == "error"
+    assert "email" in error_map
+
+def test_validate_contact_form_invalid_privacy():
+    input_data = {
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "john@example.com",
+        "subject": "Frage",
+        "message": "Hallo!",
+        "privacy": "false"
+    }
+    result, error_map = validate_contact_form(input_data)
+    assert result == "error"
+    assert "privacy" in error_map
+
+def test_validate_contact_form_multiple_errors():
+    input_data = {
+        "first_name": "",
+        "last_name": " ",
+        "email": "notanemail",
+        "subject": "",
+        "message": "",
+        "privacy": "false"
+    }
+    result, error_map = validate_contact_form(input_data)
+    assert result == "error"
+    assert set(error_map.keys()) == {"first_name", "last_name", "email", "subject", "message", "privacy"}
+
+def test_validate_contact_form_unknown_fields_ignored():
+    input_data = {
+        "first_name": "Anna",
+        "last_name": "Muster",
+        "email": "anna@example.com",
+        "subject": "Kontakt",
+        "message": "Ich habe eine Frage.",
+        "privacy": "true",
+        "unknown_field": "value"
+    }
+    result, data = validate_contact_form(input_data)
+    assert result == "ok"
+    assert data == input_data
+
+def test_validate_contact_form_valid_email_formats():
+    valid_emails = ["test@example.com", "test.test@example.co.uk", "test123@example.io"]
+    for email in valid_emails:
+        input_data = {
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": email,
+            "subject": "Frage",
+            "message": "Hallo!",
+            "privacy": "true"
+        }
+        result, data = validate_contact_form(input_data)
+        assert result == "ok"
+
+def test_validate_contact_form_invalid_email_formats():
+    invalid_emails = ["notanemail", "test@.com", "test@example", "@example.com"]
+    for email in invalid_emails:
+        input_data = {
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": email,
+            "subject": "Frage",
+            "message": "Hallo!",
+            "privacy": "true"
+        }
+        result, error_map = validate_contact_form(input_data)
+        assert result == "error"
+        assert "email" in error_map
+
+def test_validate_contact_form_empty_email_does_not_check_format():
+    input_data = {
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "",
+        "subject": "Frage",
+        "message": "Hallo!",
+        "privacy": "true"
+    }
+    result, error_map = validate_contact_form(input_data)
+    assert result == "error"
+    assert "email" in error_map
+    assert error_map["email"] == "Bitte gib deine E-Mail-Adresse ein"

@@ -1,0 +1,70 @@
+Please create comprehensive pytest test cases for the following Python implementation.
+The implementation was created based on this specification:
+
+SPECIFICATION:
+Function Name: get_all_brands
+
+Purpose
+- Returns a unique, filtered list of all valid brand names from a list of products.
+- Eliminates duplicates and removes any None or empty string values.
+- Used to extract meaningful brand information from raw product data for display
+  or filtering purposes.
+
+Function Signature
+def get_all_brands(products: list) -> list
+
+Inputs
+- products: list of dictionaries
+  - Each dictionary represents a product and contains at least a 'brand' key.
+  - The 'brand' value is either a string or None.
+
+Output
+- A list of unique brand names (strings).
+- Returns [] if no valid brand values exist.
+
+Constraints
+- Each product dictionary may include a 'brand' key.
+- Brand values must be strings; None and empty strings are filtered out.
+- The function should ensure case-insensitivity in brand names and normalize them
+  to a capitalized format (e.g., "Brandname" instead of "brandname", "BRANDNAME", etc.).
+- No external libraries may be used for deduplication or filtering.
+
+Known Edge Cases
+- If all brand values are None or "", the result is [].
+- If the input list is empty, the result is also [].
+- If the same brand appears in lower and upper case, it is treated as the same
+  brand (case-insensitive).
+
+Example Calls & Expected Outputs
+
+# 1. Normal case with valid brands
+get_all_brands([
+    {'brand': 'Brandname1'},
+    {'brand': 'Brandname2'},
+    {'brand': 'Brandname3'},
+])
+# => ['Brandname1', 'Brandname2', 'Brandname3']
+
+# 2. Only invalid or missing brands
+get_all_brands([
+    {'brand': None},
+    {'brand': ''},
+])
+# => []
+
+# 3. Mixed with duplicates and blanks
+get_all_brands([
+    {'brand': 'Brandname'},
+    {'brand': 'BrAnDNAme '},
+    {'brand': 'Brandname'},
+    {'brand': None},
+    {'brand': ''},
+])
+# => ['Brandname']
+
+IMPLEMENTATION:
+{implementation}
+
+Follow the rules set within the system prompt.
+The response should only contain valid Python test code,
+without any additional text or explanations.
