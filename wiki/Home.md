@@ -1,6 +1,6 @@
 # Wiki
 
-This wiki documents the material in the repository. It describes how the study was set up and how the files are organized. Results are reported in the thesis.
+This wiki documents the material in the repository. It describes how the study was set up and how the files are organized. The [README](../README.md) has a short summary of the results. The full analysis is in the thesis.
 
 | Page | Content |
 |---|---|

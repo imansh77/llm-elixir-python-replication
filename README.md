@@ -20,6 +20,26 @@ Claude Sonnet 5 was added after the replication set was complete. The extension 
 
 That makes 250 implementations and 1,730 test suites. Every Python file under `generated/` was written by a language model and is stored exactly as it was saved during the study, including suites that are broken or cut off.
 
+## Results
+
+The table shows how many implementation faults the test suites found in the replication set. It counts suite executions, meaning one test suite run against one generated implementation. Suites that could not be loaded are left out.
+
+| Tests written by | Suite executions | Found at least one fault | Mean faults found per execution |
+|---|---|---|---|
+| Same model as the code | 200 | 27.0% | 0.74 |
+| Different model | 592 | 22.5% | 0.87 |
+| Human (manual suites) | 200 | 75.0% | 3.17 |
+
+Main findings:
+
+- **A second model did not help.** Tests by a different model and tests by the same model showed no significant difference in the faults they found (p = 0.451, negligible effect). The original study reports the same result for Elixir.
+- **Manual tests found the most faults.** Their lead over both groups of generated tests is significant (p < 0.001) with a large effect.
+- **Most failures of generated tests were caused by the tests.** Of 2,263 failing test cases, 1,602 (71%) were caused by a fault in the test and 661 by a real fault in the code.
+- **A newer model did not change the answer.** With Claude Sonnet 5 included, the difference between same-model and different-model tests was still not significant (p = 0.733).
+- **Stricter prompt rules did not reduce the number of faulty tests.** Across the three phase 2 tasks, a suite had 2.61 faulty test cases on average, compared with 2.35 under the original prompt (p = 0.972).
+
+The results also cover the manual suites and the generated suites for my manual implementations, which are not part of this repository. The full analysis is in the thesis.
+
 ## Layout
 
 ```
